@@ -1,0 +1,106 @@
+# ─────────────────────────────────────────────────
+# Service Registry — Universal Search Tool
+# ─────────────────────────────────────────────────
+# Each entry maps a service name to its repos, tooling
+# links, ownership info, and discovery tags.
+# ─────────────────────────────────────────────────
+
+invoice-service:
+  display_name: Invoice Service
+  description: >
+    Core billing and invoicing micro-service. Handles invoice creation,
+    PDF generation, tax calculations, and payment reconciliation.
+  repos:
+    - invoice-service
+    - invoice-service-contracts
+    - invoice-pdf-renderer
+  tools:
+    pipeline: https://github.com/acme-corp/invoice-service/actions
+    monitoring: https://dynatrace.internal.acme.com/ui/entity/SERVICE-invoice
+    logging: https://splunk.internal.acme.com/en-US/app/search?q=index%3Dinvoice-service
+    platform: https://console.cloud.google.com/kubernetes/workload?project=acme-billing
+    dashboard: https://grafana.internal.acme.com/d/invoice-svc
+  tags:
+    - billing
+    - invoicing
+    - pdf
+    - finance
+    - payments
+  team: Billing Platform
+  slack: "#billing-platform-eng"
+
+payment-gateway:
+  display_name: Payment Gateway
+  description: >
+    PCI-compliant payment processing gateway. Integrates with Stripe,
+    Adyen, and internal ledger systems for multi-currency transactions.
+  repos:
+    - payment-gateway
+    - payment-gateway-sdk
+    - payment-tokenizer
+  tools:
+    pipeline: https://jenkins.internal.acme.com/job/payment-gateway/
+    monitoring: https://dynatrace.internal.acme.com/ui/entity/SERVICE-payment-gw
+    logging: https://splunk.internal.acme.com/en-US/app/search?q=index%3Dpayment-gateway
+    platform: https://console.run.pivotal.io/orgs/acme/spaces/payments
+    dashboard: https://grafana.internal.acme.com/d/payment-gw
+  tags:
+    - payments
+    - stripe
+    - adyen
+    - pci
+    - transactions
+    - ledger
+  team: Payments Core
+  slack: "#payments-core"
+
+user-auth-service:
+  display_name: User Authentication Service
+  description: >
+    Centralized identity and access management service. Provides OAuth 2.0 /
+    OIDC flows, RBAC policies, MFA enrollment, and SSO federation.
+  repos:
+    - user-auth-service
+    - auth-common-lib
+  tools:
+    pipeline: https://github.com/acme-corp/user-auth-service/actions
+    monitoring: https://dynatrace.internal.acme.com/ui/entity/SERVICE-user-auth
+    logging: https://splunk.internal.acme.com/en-US/app/search?q=index%3Duser-auth
+    platform: https://console.cloud.google.com/kubernetes/workload?project=acme-identity
+    dashboard: https://grafana.internal.acme.com/d/user-auth
+  tags:
+    - auth
+    - identity
+    - oauth
+    - sso
+    - rbac
+    - mfa
+  team: Identity & Access
+  slack: "#identity-platform"
+
+notification-service:
+  display_name: Notification Service
+  description: >
+    Multi-channel notification delivery service. Supports email (SendGrid),
+    SMS (Twilio), push notifications (Firebase), and in-app messaging via
+    a unified API.
+  repos:
+    - notification-service
+    - notification-templates
+    - notification-worker
+  tools:
+    pipeline: https://github.com/acme-corp/notification-service/actions
+    monitoring: https://dynatrace.internal.acme.com/ui/entity/SERVICE-notifications
+    logging: https://splunk.internal.acme.com/en-US/app/search?q=index%3Dnotifications
+    platform: https://console.cloud.google.com/kubernetes/workload?project=acme-comms
+    dashboard: https://grafana.internal.acme.com/d/notifications
+  tags:
+    - notifications
+    - email
+    - sms
+    - push
+    - sendgrid
+    - twilio
+    - firebase
+  team: Communications Platform
+  slack: "#comms-platform-eng"

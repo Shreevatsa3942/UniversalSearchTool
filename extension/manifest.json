@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Search Tool",
+  "version": "1.0.0",
+  "description": "Spotlight-style search for code, APIs, and service tools across your organization.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open Universal Search"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "toggle-spotlight": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "Toggle Universal Search Spotlight Overlay"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["css/spotlight.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

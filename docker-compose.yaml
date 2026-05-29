@@ -1,0 +1,53 @@
+version: "3.8"
+
+services:
+  zoekt-indexer:
+    image: ghcr.io/sourcegraph/zoekt
+    container_name: zoekt-indexer
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GITHUB_USER=${GITHUB_USER}
+      - GITHUB_ORG=${GITHUB_ORG:-}
+    volumes:
+      - zoekt-data:/data
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        mkdir -p /data/index /data/repos
+        echo "==> Starting Zoekt index loop..."
+        while true; do
+          echo "--- $(date) Mirroring GitHub repos ---"
+          if [ -n "$$GITHUB_ORG" ]; then
+            /zoekt-mirror-github -token $$GITHUB_TOKEN -org $$GITHUB_ORG -dest /data/repos
+          else
+            /zoekt-mirror-github -token $$GITHUB_TOKEN -user $$GITHUB_USER -dest /data/repos
+          fi
+
+          echo "--- $(date) Indexing repos ---"
+          for repo_dir in /data/repos/*/; do
+            if [ -d "$$repo_dir/.git" ]; then
+              repo_name=$$(basename "$$repo_dir")
+              echo "Indexing $$repo_name ..."
+              /zoekt-git-index -index /data/index "$$repo_dir"
+            fi
+          done
+
+          echo "--- $(date) Indexing complete. Sleeping 5 minutes ---"
+          sleep 300
+        done
+    restart: unless-stopped
+
+  zoekt-webserver:
+    image: ghcr.io/sourcegraph/zoekt
+    container_name: zoekt-webserver
+    ports:
+      - "6070:6070"
+    volumes:
+      - zoekt-data:/data
+    command: ["/zoekt-webserver", "-index", "/data/index", "-listen", ":6070", "-rpc"]
+    depends_on:
+      - zoekt-indexer
+    restart: unless-stopped
+
+volumes:
+  zoekt-data:

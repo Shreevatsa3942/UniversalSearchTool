@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Search</title>
+  <link rel="stylesheet" href="css/spotlight.css">
+  <style>
+    /* Scoped overrides to make the spotlight container fill the extension popup perfectly */
+    :root {
+      width: 520px;
+      height: 580px;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-primary);
+      width: 520px;
+      height: 580px;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .search-container {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    .results-container {
+      max-height: calc(100vh - 120px) !important;
+      height: calc(100vh - 120px) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="search-container">
+    
+    <!-- Search Input Bar -->
+    <div class="search-input-wrapper">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8.5" cy="8.5" r="5.5"/>
+        <line x1="13" y1="13" x2="18" y2="18"/>
+      </svg>
+      <input
+        class="search-input"
+        id="search-input"
+        type="text"
+        placeholder="Search code, APIs, services across org…"
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      />
+      <div class="search-input-actions">
+        <div class="loading-spinner" id="loading-spinner"></div>
+        <button class="clear-btn" id="clear-btn" aria-label="Clear search">&times;</button>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" id="filter-bar"></div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar" id="tab-bar">
+      <button class="tab active" data-tab="code" id="tab-code">
+        Code <span class="tab-count" id="count-code">0</span>
+      </button>
+      <button class="tab" data-tab="services" id="tab-services">
+        Services <span class="tab-count" id="count-services">0</span>
+      </button>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="results-container" id="results-container">
+      <div id="results-inner"></div>
+    </div>
+
+    <!-- Status / Legend Bar -->
+    <div class="status-bar" id="status-bar">
+      <span class="status-item" id="status-results">Ready</span>
+      <div class="kbd-legend">
+        <span class="kbd-legend-item"><span class="kbd">Tab</span> Tab</span>
+        <span class="kbd-legend-item"><span class="kbd">↑↓</span> Move</span>
+        <span class="kbd-legend-item"><span class="kbd">Enter</span> Open</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
